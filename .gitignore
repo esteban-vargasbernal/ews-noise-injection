@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Run logs
+logs/
+*.log
+
+# Editor and OS clutter
+.DS_Store
+.vscode/
+.idea/
+
+# Working copies of the scripts
+*.bak
+*.pre*
+*.orig
