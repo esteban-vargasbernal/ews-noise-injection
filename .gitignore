@@ -18,3 +18,6 @@ logs/
 *.bak
 *.pre*
 *.orig
+
+# Scratch copies of figures
+figures/_*
