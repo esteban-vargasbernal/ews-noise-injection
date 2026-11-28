@@ -121,7 +121,7 @@ def run_network(name, seed=config.SEED, R=config.N_REALIZATIONS, verbose=True,
 
 
 def main():
-    names = sys.argv[1:] or list(config.NETWORKS)
+    names = sys.argv[1:] or list(networks.available())
     t0 = time.time()
     for name in names:
         print("=== %s ===" % name, flush=True)

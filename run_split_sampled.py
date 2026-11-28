@@ -122,7 +122,8 @@ def run_point(name, d_frac, sc, R=None, verbose=True):
 
 
 def jobs():
-    return [(n, d, sc) for n in config.NETWORKS for d, sc in points()]
+    return [(n, d, sc) for n in networks.available()
+            for d, sc in points()]
 
 
 def compute(worker, workers):

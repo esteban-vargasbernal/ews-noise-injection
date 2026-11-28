@@ -34,7 +34,8 @@ ewslib/                Library modules
   sde.py                 Euler-Maruyama integration of the nonlinear SDE
   sampling.py            quasi-equilibrium sampling protocol
   stats.py               sample covariance, coefficient of variation, Kendall tau
-adj_networks/          The five networks as 0/1 adjacency matrices (CSV)
+adj_networks/          The three model networks as 0/1 adjacency matrices (CSV);
+                       the two empirical networks are not redistributed (see below)
 results/               Precomputed results, so the figures can be redrawn in seconds
 figures/               Figure output; the *_2x5.pdf files are those in the paper
 ```
@@ -58,12 +59,35 @@ Install them with `pip install -r requirements.txt`.
 | `RRG` | 30 | Random regular graph |
 | `GKK` | 30 | Goh–Kahng–Kim scale-free graph |
 | `LFR` | 30 | Lancichinetti–Fortunato–Radicchi benchmark graph |
-| `Macaque` | 47 | Macaque cortical connectome |
-| `Chesapeake` | 39 | Chesapeake Bay food web |
+| `Macaque` | 47 | Macaque cortical connectome (not included, see below) |
+| `Chesapeake` | 39 | Chesapeake Bay food web (not included, see below) |
 
 Each file `adj_networks/adj_<name>.csv` holds a symmetric 0/1 matrix with one header
 row. `ewslib.networks.load` symmetrises it and clears the diagonal, so that assumption
 (A1) of the paper holds by construction.
+
+### The two empirical networks
+
+The two empirical networks belong to their original sources and are **not
+redistributed here**. Only the three model networks are included.
+
+The macaque network is the `cocomac47` network of the `macaque_neural` entry in the
+Netzschleuder repository, <https://networks.skewed.de/net/macaque_neural>. It has 47
+nodes and 505 directed edges; we make it undirected by placing an edge between two
+regions whenever a connection is reported in either direction, which merges the 192
+reciprocally connected pairs and leaves 313 undirected edges. The Chesapeake Bay
+food web is from Baird and Ulanowicz (1989), as cited in the paper.
+
+To run the parts of this code that need them, download each network, convert it to a
+symmetric 0/1 matrix with one header row, and save it as `adj_networks/adj_Macaque.csv`
+and `adj_networks/adj_Chesapeake.csv`.
+
+Without those two files, `make_tables.py` and the `run_*.py` scripts skip the two
+empirical networks and compute the three model networks as usual; `make_tables.py`
+prints one line naming the networks it skipped. The four `replot_*.py` scripts read
+the precomputed files in `results/`, which cover all five networks, and load no
+adjacency matrix at all, so **every figure in the paper still redraws in full
+without them**.
 
 ## Reproducing the figures and tables
 

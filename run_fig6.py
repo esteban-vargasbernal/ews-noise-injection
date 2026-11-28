@@ -54,7 +54,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
-from ewslib import stats
+from ewslib import networks, stats
 from run_sde_sweep import run_network
 
 R_RUNS = 100                                    # 30 runs is too few
@@ -93,7 +93,8 @@ def points():
 
 
 def jobs():
-    return [(n, d, sc) for n in config.NETWORKS for d, sc in points()]
+    return [(n, d, sc) for n in networks.available()
+            for d, sc in points()]
 
 
 def compute(worker, workers):

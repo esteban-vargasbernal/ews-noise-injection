@@ -4,10 +4,30 @@ import os
 import config
 
 
+_MISSING = (
+    "adjacency file not found: %s\n"
+    "The repository ships the three model networks (RRG, GKK, LFR) only.\n"
+    "The two empirical networks are not redistributed here; see the section\n"
+    "'The two empirical networks' in README.md for where to download them."
+)
+
+
+def path_for(name, adj_dir=None):
+    adj_dir = adj_dir or config.ADJ_DIR
+    return os.path.join(adj_dir, "adj_%s.csv" % name)
+
+
+def available(adj_dir=None):
+    """The names in config.NETWORKS whose adjacency file is present."""
+    return tuple(n for n in config.NETWORKS
+                 if os.path.exists(path_for(n, adj_dir)))
+
+
 def load(name, adj_dir=None):
     """Return the symmetric 0/1 adjacency matrix of a named network."""
-    adj_dir = adj_dir or config.ADJ_DIR
-    path = os.path.join(adj_dir, "adj_%s.csv" % name)
+    path = path_for(name, adj_dir)
+    if not os.path.exists(path):
+        raise FileNotFoundError(_MISSING % path)
     A = np.loadtxt(path, delimiter=",", skiprows=1)
     A = np.asarray(A, dtype=float)
     if A.shape[0] != A.shape[1]:

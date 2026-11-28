@@ -55,7 +55,13 @@ def design_point(name):
 
 def main():
     latex = "--latex" in sys.argv
-    rows = [design_point(n) for n in config.NETWORKS]
+    present = networks.available()
+    skipped = [n for n in config.NETWORKS if n not in present]
+    if skipped:
+        print("%sskipping %s: adjacency file not in the repository "
+              "(see README.md)" % ("%% " if latex else "",
+                                   ", ".join(skipped)))
+    rows = [design_point(n) for n in present]
     names = [r["name"] for r in rows]
 
     head = ("Design point: u_0 = %g, D = %g D_bif, s = %g, s_c = %g"

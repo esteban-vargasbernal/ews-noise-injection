@@ -36,6 +36,12 @@ import run_expB_scatter as E
 OUT_NAME = "fig_expB_scatter_2x5.pdf"
 CV_TICKS = (0.0, 0.02, 0.04, 0.06, 0.08, 0.10)
 
+# the blue and red bands were invisible at the alpha used in the
+# 5x2 figure, the band edges read as markers and competed with the mean lines,
+# and the V-bullet row needed a tighter y range.
+BAND_ALPHA = dict(none=0.16, exact=0.45, des=0.45)
+VLIM = (0.9, 3.0)
+
 
 def plot_2x5(out_name=OUT_NAME):
     names = [n for n in config.NETWORKS
@@ -46,21 +52,6 @@ def plot_2x5(out_name=OUT_NAME):
         recs.append(r)
         data[n] = d
     ncol = len(recs)
-
-    # Common y axis for the V^bullet row, from the data actually drawn.
-    vmin, vmax = np.inf, -np.inf
-    for rec in recs:
-        d = data[rec["network"]]
-        for c in E.CONDS:
-            V = d["V_" + c]
-            with np.errstate(invalid="ignore"):
-                Vn = V / V[0][None, :]
-            lo, hi, mean, keep = E.band(Vn)
-            if keep.any():
-                vmin = min(vmin, np.nanmin(lo[keep]))
-                vmax = max(vmax, np.nanmax(hi[keep]))
-    vpad = 0.05 * (vmax - vmin)
-    vlim = (max(0.0, vmin - vpad), vmax + vpad)
 
     fig, axes = plt.subplots(2, ncol, figsize=(2.30 * ncol, 5.45),
                              squeeze=False)
@@ -88,13 +79,14 @@ def plot_2x5(out_name=OUT_NAME):
                 Vn = V / V[0][None, :]
             lo, hi, mean, keep = E.band(Vn)
             axB.fill_between(uu[keep], lo[keep], hi[keep], color=E.COLOR[c],
-                             alpha=E.BAND_ALPHA[c], lw=0, zorder=E.ZORDER[c])
-            for edge in (lo, hi):
-                axB.plot(uu[keep], edge[keep], color=E.COLOR[c], lw=1.0,
-                         ls=E.EDGE[c], alpha=0.85, zorder=E.ZORDER[c] + 3)
-            axB.plot(uu[keep], mean[keep], color=E.COLOR[c], lw=1.9,
+                             alpha=BAND_ALPHA[c], lw=0, zorder=E.ZORDER[c])
+            # No band edges: they read as markers and are confused with the
+            # mean lines.  The band itself carries the spread.
+            # Thin mean lines, so that they do not cover their own band:
+            # the injected bands are about a third as wide as the grey one.
+            axB.plot(uu[keep], mean[keep], color=E.COLOR[c], lw=1.2,
                      zorder=E.ZORDER[c] + 6)
-        axB.set_ylim(*vlim)
+        axB.set_ylim(*VLIM)
 
         pad = 0.02 * (uu.max() - uu.min())
         for row, ax in ((0, axT), (1, axB)):
@@ -130,7 +122,7 @@ def plot_2x5(out_name=OUT_NAME):
     out = os.path.join(config.FIGURES_DIR, out_name)
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
-    print("V-bullet common y axis: %.2f to %.2f" % vlim)
+    print("V-bullet y axis: %.2f to %.2f" % VLIM)
     return out
 
 
