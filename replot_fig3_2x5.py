@@ -99,7 +99,7 @@ def plot_2x5(res, out_name=OUT_NAME, show_theory=SHOW_THEORY,
                 ax.set_ylabel(r"$\langle|\rho_{ij}|\rangle_{i\neq j}$", fontsize=14)
             else:
                 ax.tick_params(labelleft=False)
-            ax.set_xlabel(r"$b/s_c^2$", fontsize=13)
+            ax.set_xlabel(r"$b/s_{\mathrm{c}}^2$", fontsize=13)
 
     fig.tight_layout(rect=(0, 0.06, 1, 0.99))
     fig.subplots_adjust(hspace=1.00, wspace=0.12)
@@ -108,7 +108,7 @@ def plot_2x5(res, out_name=OUT_NAME, show_theory=SHOW_THEORY,
     # on one line directly beneath that row.
     for row, (vals, fmt) in enumerate(
             ((S.D_PLOT, r"$D=%.1f\,D_{\rm bif}$"),
-             (S.SC_PLOT, r"$s_c=%.2f$"))):
+             (S.SC_PLOT, r"$s_{\mathrm{c}}=%.2f$"))):
         h = [Line2D([], [], color=colour(row, m, len(vals)), marker="o",
                     ms=5.2, lw=1.4, mfc="none", mew=1.2, label=fmt % v)
              for m, v in enumerate(vals)]

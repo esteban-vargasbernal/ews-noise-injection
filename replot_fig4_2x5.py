@@ -97,12 +97,17 @@ def plot_2x5(out_name=OUT_NAME):
             ax.text(-0.02, 1.07, "(%s)" % letters[row * ncol + col],
                     transform=ax.transAxes, fontsize=17.5, ha="left",
                     va="bottom")
-            # Mid height on the left is the clear band in both rows: in the
-            # CV row it falls between the no-injection curve (~0.08) and the
-            # two injected ones (~0.025), and in the V-bullet row the curves
-            # are still near 1 at the left edge.
-            ax.text(0.04, 0.50, rec["network"], transform=ax.transAxes,
-                    fontsize=11.5, ha="left", va="center")
+            # CV row: mid height on the left is the clear band, between the
+            # no-injection curve (~0.08) and the two injected ones (~0.025),
+            # so the name cannot go higher without hitting a curve.
+            # V-bullet row: top left is clear, so the name sits there, in the
+            # same place as in Figures 2 and 3.
+            if row == 0:
+                ax.text(0.04, 0.50, rec["network"], transform=ax.transAxes,
+                        fontsize=11.5, ha="left", va="center")
+            else:
+                ax.text(0.04, 0.94, rec["network"], transform=ax.transAxes,
+                        fontsize=11.5, ha="left", va="top")
             if col == 0:
                 ax.set_ylabel("CV" if row == 0 else r"$V^{\bullet}$",
                               fontsize=14)

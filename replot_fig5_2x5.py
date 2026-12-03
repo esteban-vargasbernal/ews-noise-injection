@@ -43,7 +43,7 @@ def plot_2x5(res, out_name=OUT_NAME):
 
     for row, (xs, fixed, xlab) in enumerate([
             (F.D_VALUES, F.S_C_REF, r"$D/D_{\rm bif}$"),
-            (F.SC_VALUES, F.D_REF, r"$s_c$")]):
+            (F.SC_VALUES, F.D_REF, r"$s_{\mathrm{c}}$")]):
         for col, name in enumerate(names):
             ax = axes[row, col]
             for c in F.SERIES:

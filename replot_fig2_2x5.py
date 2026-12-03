@@ -107,7 +107,7 @@ def plot_2x5(res, out_name=OUT_NAME, conditions=R.PLOT_CONDITIONS,
             else:
                 ax.tick_params(labelleft=False)
 
-            ax.set_xlabel(r"$D/D_{\rm bif}$" if row == 0 else r"$s_c$",
+            ax.set_xlabel(r"$D/D_{\rm bif}$" if row == 0 else r"$s_{\mathrm{c}}$",
                           fontsize=13)
 
     handles = [Line2D([], [], color=R.COLOR[c], ls=R.LS[c], lw=1.6,
