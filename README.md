@@ -183,9 +183,6 @@ units is discarded, and `L_SAMPLES` states are recorded `SAMPLE_GAP` time units 
 that they are effectively independent. The Lyapunov solution is computed alongside and
 drawn as the theory curve that the samples are meant to verify.
 
-With `L = 100` samples, the statistic `<|rho_ij|>` has expectation `0.0804` when the
-true correlation is exactly zero, independently of `N`. Any condition whose true
-correlation is well below that floor reads as about `0.08` in Figures 2 and 3.
 
 ## License
 
